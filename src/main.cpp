@@ -9,6 +9,13 @@
 #include "Tools/WindowTools.h"
 
 int main() {
+    // SDL Init
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        SDL_Log("Error: SDL_Init Failed: %s", SDL_GetError());
+        std::exit(EXIT_FAILURE);
+    }
+
+
     std::unique_ptr<MainWindow> main_window;
 
     try {
